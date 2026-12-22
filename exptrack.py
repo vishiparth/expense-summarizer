@@ -13,8 +13,14 @@ def clean_expenses(rows):
     cleaned=[]
     for row in rows:
         new_row=dict(row)
-        new_row["amount"]=float(row["amount"])
-        cleaned.append(new_row)
+        try:
+            amount=float(row["amount"])
+            if amount<0:
+                continue
+            new_row["amount"]=amount
+            cleaned.append(new_row)
+        except ValueError:
+            print("few amounts are not correct.")
     return cleaned
         
 def main():
