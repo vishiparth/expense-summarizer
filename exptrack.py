@@ -9,8 +9,19 @@ def read_expenses(path):
         for row in reader:
             expense.append(row)
         return expense
+def clean_expenses(rows):
+    cleaned=[]
+    for row in rows:
+        new_row=dict(row)
+        new_row["amount"]=float(row["amount"])
+        cleaned.append(new_row)
+    return cleaned
+        
 def main():
     expenses=read_expenses(csv_path)
+    cleaned_expenses=clean_expenses(expenses)
     print(expenses)
+    print(cleaned_expenses)
+
 if __name__ == "__main__":
     main()
