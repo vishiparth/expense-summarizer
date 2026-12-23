@@ -4,11 +4,15 @@ csv_path=Path("data")/"sample.csv"
 
 def read_expenses(path):
     expense=[]
-    with open(path, mode="r", newline="",encoding="utf-8") as file:
-        reader=csv.DictReader(file)
-        for row in reader:
-            expense.append(row)
-        return expense
+    try:
+        with open(path, mode="r", newline="",encoding="utf-8") as file:
+            reader=csv.DictReader(file)
+            for row in reader:
+                expense.append(row)
+    except FileNotFoundError:
+        print (f"Could not find file: {path}")
+    return expense
+
     
 def clean_expenses(rows):
     cleaned=[]
@@ -31,6 +35,8 @@ def summarizebycate(rows):
         amount=row["amount"]
         totals[category]=totals.get(category,0.0)+amount
     return totals
+
+
 def filterbymonth(rows,month=None):
     if not month:
         return rows
