@@ -1,17 +1,17 @@
 date,category,amount,descrption
-1-12-2026,food,200, bought a shwarma
-1-11-2026,travel,50, taxi
-1-10-2026,clothing,1000, shirt was on sale
-1-9-2026,education,500, needed a notebook
-3-12-2026,food,230, bought a pizza
-4-11-2026,travel,350, plane
-5-10-2026,clothing,100, underwear was on sale
-6-9-2026,education,5600, needed a practical notebook
-7-12-2026,food,400, bought a ice cream
-8-11-2026,travel,20, bus
-9-10-2026,clothing,4000, pant was on sale
-10-9-2026,education,700, needed a notepad
-11-12-2026,food,80, bought a chola kulcha
-12-11-2026,travel,90, auto
-13-10-2026,clothing,600, shirt was on sale
-14-9-2026,education,250, needed a novel to read
+2026-12-01,food,200, bought a shwarma
+2026-11-01,travel,50, taxi
+2026-10-01,clothing,1000, shirt was on sale
+2026-09-01,education,500, needed a notebook
+2026-12-03,food,230, bought a pizza
+2026-11-04,travel,350, plane
+2026-10-05,clothing,100, underwear was on sale
+2026-09-06,education,5600, needed a practical notebook
+2026-12-07,food,400, bought a ice cream
+2026-11-08,travel,20, bus
+2026-10-09,clothing,4000, pant was on sale
+2026-09-10,education,700, needed a notepad
+2026-12-11,food,80, bought a chola kulcha
+2026-11-12,travel,90, auto
+2026-10-13,clothing,600, shirt was on sale
+2026-09-14,education,250, needed a novel to read
