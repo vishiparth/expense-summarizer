@@ -1,3 +1,6 @@
+from rich.console import Console
+from rich.table import Table
+import argparse
 import csv
 from pathlib import Path
 csv_path=Path("data")/"sample.csv"
@@ -13,7 +16,12 @@ def read_expenses(path):
         print (f"Could not find file: {path}")
     return expense
 
-    
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Summarize expenses by category.")
+    parser.add_argument("csv_file", type=Path, help="Path to the expenses CSV file")
+    parser.add_argument("--month", default=None, help="Optional YYYY-MM filter")
+    return parser.parse_args(argv)
+
 def clean_expenses(rows):
     cleaned=[]
     for row in rows:
@@ -46,17 +54,22 @@ def filterbymonth(rows,month=None):
             filtered.append(row)
     return filtered
 
+def print_totals_table(totals, month=None):
+    title = f"Expense Totals ({month})" if month else "Expense Totals (All)"
+    table = Table(title=title)
+    table.add_column("Category")
+    table.add_column("Total", justify="right")
+    for category, total in sorted(totals.items()):
+        table.add_row(category, f"{total:.2f}")
+    Console().print(table)
 
 def main():
-    expenses=read_expenses(csv_path)
-    cleaned_expenses=clean_expenses(expenses)
-    totals1=summarizebycate(cleaned_expenses)
-    print(totals1)
-    filtered=filterbymonth(cleaned_expenses,"2026-12")
-    totals2=summarizebycate(filtered)
-    print(expenses)
-    print(cleaned_expenses)
-    print(totals2)
+    args = parse_args()
+    expenses = read_expenses(args.csv_file)
+    cleaned_expenses = clean_expenses(expenses)
+    filtered = filterbymonth(cleaned_expenses, args.month)
+    totals = summarizebycate(filtered)
+    print_totals_table(totals, args.month)
     
 
 if __name__ == "__main__":
